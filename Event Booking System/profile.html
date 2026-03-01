@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile – Alice Johnson | EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="events.html" class="nav-link">Events</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="dashboard.html" class="nav-link">My Bookings</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-link nav-link-user"><i class="fas fa-user-circle"></i>&nbsp;Alice <i class="fas fa-chevron-down fa-xs"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+          <li><a href="dashboard.html"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+          <li class="divider"></li>
+          <li><a href="logout.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <h1><i class="fas fa-user-cog"></i> My Profile</h1>
+    <p>Manage your account details, preferences, and security settings.</p>
+    <nav class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> Profile</nav>
+  </div>
+</section>
+
+<section class="section section-sm">
+<div class="container">
+<div style="display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start">
+
+  
+  <div>
+
+    
+    <div class="flash-container" id="profileFlash" style="display:none">
+      <div class="flash flash-success"><i class="fas fa-check-circle"></i> Profile updated successfully! <button class="flash-close" onclick="this.parentElement.parentElement.remove()">&times;</button></div>
+    </div>
+
+    
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <h3><i class="fas fa-user" style="color:var(--primary)"></i> Personal Information</h3>
+      <form data-validate onsubmit="submitProfile(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p_name">Full Name <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="p_name" name="full_name" class="form-control" value="Alice Johnson" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="p_phone">Phone Number</label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" id="p_phone" name="phone" class="form-control" value="+1 555-1001">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="p_email">Email Address <span class="required">*</span></label>
+          <div class="input-group">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="p_email" name="email" class="form-control" value="alice@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Notification Preferences</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+            <label class="form-check"><input type="checkbox" name="notif[]" value="booking" checked> <span>Booking confirmations</span></label>
+            <label class="form-check"><input type="checkbox" name="notif[]" value="reminder" checked> <span>Event reminders</span></label>
+            <label class="form-check"><input type="checkbox" name="notif[]" value="promo"> <span>Promotions &amp; offers</span></label>
+            <label class="form-check"><input type="checkbox" name="notif[]" value="newsletter" checked> <span>EventHub newsletter</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Profile Visibility</label>
+          <div class="radio-cards" style="grid-template-columns:1fr 1fr">
+            <label class="radio-card selected"><input type="radio" name="visibility" value="public" checked><div class="radio-card-inner"><i class="fas fa-globe"></i><span>Public</span></div></label>
+            <label class="radio-card"><input type="radio" name="visibility" value="private"><div class="radio-card-inner"><i class="fas fa-lock"></i><span>Private</span></div></label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+      </form>
+    </div>
+
+    
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <h3><i class="fas fa-lock" style="color:var(--primary)"></i> Change Password</h3>
+      <form data-validate onsubmit="submitPassword(event)">
+        <div class="form-group">
+          <label for="old_pass">Current Password <span class="required">*</span></label>
+          <div class="input-group">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="old_pass" name="current_password" class="form-control" required placeholder="Your current password">
+            <button type="button" class="toggle-password" data-target="old_pass"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new_pass">New Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="new_pass" name="password" class="form-control" required minlength="8" placeholder="Min. 8 characters">
+              <button type="button" class="toggle-password" data-target="new_pass"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="password-strength"><div class="password-strength-bar"><div class="password-strength-fill" id="passwordStrengthFill"></div></div><span id="passwordStrengthText"></span></div>
+          </div>
+          <div class="form-group">
+            <label for="conf_pass">Confirm New Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="conf_pass" name="confirm_password" class="form-control" required data-match="new_pass" placeholder="Repeat new password">
+              <button type="button" class="toggle-password" data-target="conf_pass"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Update Password</button>
+      </form>
+    </div>
+
+    
+    <div class="form-card" style="border:1px solid #fecaca">
+      <h3 style="color:#ef4444"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+      <p style="color:var(--text-muted);font-size:.9rem">Deleting your account is permanent and cannot be undone. All your bookings and data will be removed.</p>
+      <button class="btn btn-danger" onclick="if(confirm('Are you sure? This will permanently delete your account and all data!')) alert('In a live application this would delete your account.')">
+        <i class="fas fa-trash"></i> Delete My Account
+      </button>
+    </div>
+
+  </div>
+
+  
+  <div>
+    <div class="form-card" style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">A</div>
+      <div style="font-weight:700;font-size:1.1rem">Alice Johnson</div>
+      <div style="font-size:.85rem;color:var(--text-muted)">alice@example.com</div>
+      <span class="badge badge-primary" style="margin-top:.5rem">Member</span>
+    </div>
+    <div class="form-card">
+      <h4 style="margin-bottom:1rem">Account Stats</h4>
+      <div style="display:grid;gap:.75rem">
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--grey-2);border-radius:8px"><span style="font-size:.88rem;color:var(--text-muted)"><i class="fas fa-ticket-alt" style="color:var(--primary)"></i> Total Bookings</span><strong>4</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--grey-2);border-radius:8px"><span style="font-size:.88rem;color:var(--text-muted)"><i class="fas fa-dollar-sign" style="color:var(--success)"></i> Total Spent</span><strong>LKR. 459.48</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--grey-2);border-radius:8px"><span style="font-size:.88rem;color:var(--text-muted)"><i class="fas fa-star" style="color:#fbbf24"></i> Reviews Given</span><strong>2</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:.6rem;background:var(--grey-2);border-radius:8px"><span style="font-size:.88rem;color:var(--text-muted)"><i class="fas fa-calendar" style="color:var(--primary)"></i> Member Since</span><strong>Jan 2026</strong></div>
+      </div>
+      <a href="dashboard.html" class="btn btn-outline-primary" style="width:100%;margin-top:1rem;justify-content:center"><i class="fas fa-ticket-alt"></i> View My Bookings</a>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer">
+  <div class="footer-body">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a href="index.html" class="footer-logo"><i class="fas fa-calendar-star"></i> Event<strong>Hub</strong></a><p>Your premier destination for discovering and booking amazing events.</p></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="events.html"><i class="fas fa-chevron-right"></i> All Events</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Categories</h4><ul><li><a href="events.html"><i class="fas fa-music"></i> Music</a></li><li><a href="events.html"><i class="fas fa-microchip"></i> Technology</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact Info</h4><ul><li><i class="fas fa-phone"></i> +1 (555) 123-4567</li><li><i class="fas fa-envelope"></i> info@eventhub.com</li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>&copy; 2026 EventHub. All rights reserved.</p></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function submitProfile(e) {
+  e.preventDefault();
+  document.getElementById('profileFlash').style.display = 'block';
+  setTimeout(() => { document.getElementById('profileFlash').style.display = 'none'; }, 5000);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function submitPassword(e) {
+  e.preventDefault();
+  alert('Password updated successfully!');
+  e.target.reset();
+}
+document.querySelectorAll('.radio-card input[type=radio]').forEach(function(r) {
+  r.addEventListener('change', function() {
+    document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+    this.closest('.radio-card').classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>

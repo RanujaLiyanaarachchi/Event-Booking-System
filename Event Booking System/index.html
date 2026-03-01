@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home – Discover Amazing Events | EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"  class="nav-link">Home</a></li>
+      <li><a href="events.html" class="nav-link">Events</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="login.html"  class="nav-link">Login</a></li>
+      <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles"></div>
+  <div class="container hero-content">
+    <div class="fade-in-up">
+      <div class="hero-tag"> #1 Event Booking Platform</div>
+    </div>
+    <h1 class="fade-in-up delay-1">Discover &amp; Book<br><span>Unforgettable Events</span></h1>
+    <p class="fade-in-up delay-2">From electrifying music festivals to cutting-edge tech conferences — find, book, and experience the world's best events, all in one place.</p>
+    <div class="hero-actions fade-in-up delay-3">
+      <a href="events.html" class="btn btn-primary btn-lg"><i class="fas fa-calendar-alt"></i> Explore Events</a>
+      <a href="register.html" class="btn btn-outline btn-lg"><i class="fas fa-user-plus"></i> Join Free</a>
+    </div>
+    <div class="hero-stats fade-in-up delay-4">
+      <div class="hero-stat"><div class="number" data-count="24" data-suffix="+">0</div><div class="label">Live Events</div></div>
+      <div class="hero-stat"><div class="number" data-count="9" data-suffix="+">0</div><div class="label">Happy Users</div></div>
+      <div class="hero-stat"><div class="number" data-count="18" data-suffix="+">0</div><div class="label">Tickets Sold</div></div>
+      <div class="hero-stat"><div class="number" data-count="8" data-suffix="">0</div><div class="label">Cities</div></div>
+    </div>
+  </div>
+  <a href="#categories" class="scroll-arrow" title="Scroll to categories"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<section class="section section-sm bg-white" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge-pill">Browse by Type</span>
+      <h2>Explore Event Categories</h2>
+      <p>Find events that match your passion and interests.</p>
+    </div>
+    <div class="categories-grid">
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-music"><i class="fas fa-music"></i></div>
+        <h4>Music</h4><span>5 events</span>
+      </a>
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-tech"><i class="fas fa-microchip"></i></div>
+        <h4>Technology</h4><span>4 events</span>
+      </a>
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-sports"><i class="fas fa-futbol"></i></div>
+        <h4>Sports</h4><span>3 events</span>
+      </a>
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-arts"><i class="fas fa-palette"></i></div>
+        <h4>Arts &amp; Culture</h4><span>3 events</span>
+      </a>
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-food"><i class="fas fa-utensils"></i></div>
+        <h4>Food &amp; Drink</h4><span>2 events</span>
+      </a>
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-business"><i class="fas fa-briefcase"></i></div>
+        <h4>Business</h4><span>3 events</span>
+      </a>
+      <a href="events.html" class="cat-card">
+        <div class="cat-icon ci-health"><i class="fas fa-heartbeat"></i></div>
+        <h4>Health &amp; Wellness</h4><span>2 events</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge-pill"><i class="fas fa-star"></i> Handpicked</span>
+      <h2>Featured Events</h2>
+      <p>Don't miss these exceptional experiences curated just for you.</p>
+    </div>
+    <div class="events-grid">
+
+      
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-music"><i class="fas fa-music"></i></div>
+          <span class="badge-cat">Music</span>
+          <span class="badge-featured"><i class="fas fa-star"></i> Featured</span>
+          <span class="event-price-overlay">LKR. 89.99</span>
+        </div>
+        <div class="event-card-body">
+          <h3>Annual Summer Music Festival</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sun, 15 Jun 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>4:00 PM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Madison Square Garden, SriLanka</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>158 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="68%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-tech"><i class="fas fa-microchip"></i></div>
+          <span class="badge-cat">Technology</span>
+          <span class="badge-featured"><i class="fas fa-star"></i> Featured</span>
+          <span class="event-price-overlay">LKR. 199.50</span>
+        </div>
+        <div class="event-card-body">
+          <h3>TechWorld Conference 2026</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Mon, 20 Jul 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>9:00 AM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Convention Center, San Francisco</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>244 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="76%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-food"><i class="fas fa-utensils"></i></div>
+          <span class="badge-cat">Food &amp; Drink</span>
+          <span class="badge-featured"><i class="fas fa-star"></i> Featured</span>
+          <span class="event-price-overlay">LKR. 175.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>International Food &amp; Wine Festival</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sat, 12 Sep 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>12:00 PM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Central Park, SriLanka</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>233 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="71%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-4">
+      <a href="events.html" class="btn btn-outline-primary">View All Events <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge-pill">Simple Process</span>
+      <h2>How It Works</h2>
+      <p>Book your favourite event in just three easy steps.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-icon"><span>1</span><i class="fas fa-search"></i></div><h3>Discover Events</h3><p>Browse hundreds of events by category, location, or date. Filter to find exactly what you love.</p></div>
+      <div class="how-step"><div class="how-icon"><span>2</span><i class="fas fa-user-plus"></i></div><h3>Create Account</h3><p>Sign up for free in seconds. Your account keeps all your bookings and preferences in one place.</p></div>
+      <div class="how-step"><div class="how-icon"><span>3</span><i class="fas fa-ticket-alt"></i></div><h3>Book &amp; Enjoy</h3><p>Secure your spot instantly, get your e-ticket, and enjoy the experience. It's that simple!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="upcoming">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge-pill"><i class="fas fa-calendar-alt"></i> Coming Soon</span>
+      <h2>Upcoming Events</h2>
+      <p>Secure your spot before they sell out.</p>
+    </div>
+    <div class="events-grid">
+
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-sports"><i class="fas fa-futbol"></i></div>
+          <span class="badge-cat">Sports</span>
+          <span class="event-price-overlay">LKR. 150.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>National Football Championship</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Wed, 05 Aug 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>7:00 PM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>MetLife Stadium, SriLanka</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>177 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="91%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-arts"><i class="fas fa-palette"></i></div>
+          <span class="badge-cat">Arts &amp; Culture</span>
+          <span class="event-price-overlay">LKR.35.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>Contemporary Art Exhibition</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sun, 10 May 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>10:00 AM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Art Museum, Chicago</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>180 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="40%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-music"><i class="fas fa-music"></i></div>
+          <span class="badge-cat">Music</span>
+          <span class="event-price-overlay">LKR. 55.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>Jazz Night Under the Stars</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sat, 18 Apr 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>8:00 PM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Rooftop Venue, Miami</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>52 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="79%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-business"><i class="fas fa-briefcase"></i></div>
+          <span class="badge-cat">Business</span>
+          <span class="event-price-overlay">LKR. 50.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>Startup Pitch Competition</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sat, 25 Apr 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>10:00 AM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Business Center, Boston</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>190 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="53%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-health"><i class="fas fa-heartbeat"></i></div>
+          <span class="badge-cat">Health &amp; Wellness</span>
+          <span class="event-price-overlay">LKR. 120.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>Yoga &amp; Wellness Retreat</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sun, 28 Jun 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>7:00 AM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Riverside Park, Austin</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>111 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="45%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card event-card">
+        <div class="event-card-img">
+          <div class="ev-ph ev-ph-edu"><i class="fas fa-graduation-cap"></i></div>
+          <span class="badge-cat">Education</span>
+          <span class="event-price-overlay">LKR. 25.00</span>
+        </div>
+        <div class="event-card-body">
+          <h3>Online Marketing Masterclass</h3>
+          <div class="event-meta">
+            <div class="event-meta-item"><i class="fas fa-calendar"></i>Sun, 15 Mar 2026</div>
+            <div class="event-meta-item"><i class="fas fa-clock"></i>11:00 AM</div>
+            <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i>Virtual / Online</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="seats-info"><div>568 seats left</div><div class="seats-bar"><div class="seats-bar-fill" data-width="43%"></div></div></div>
+            <a href="event-detail.html" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-4">
+      <a href="events.html" class="btn btn-outline-primary">Browse All Events <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge-pill"><i class="fas fa-star"></i> Testimonials</span>
+      <h2>What Attendees Say</h2>
+      <p>Real experiences from real people who love EventHub.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-header"><div class="reviewer-avatar">A</div><div><div class="reviewer-name">Alice Johnson</div><div class="reviewer-event">Annual Summer Music Festival</div></div><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div><p class="review-text">"Absolutely incredible festival! The lineup was amazing and the booking process was so smooth. Will definitely be back next year!"</p></div>
+      <div class="review-card"><div class="review-header"><div class="reviewer-avatar">B</div><div><div class="reviewer-name">Bob Smith</div><div class="reviewer-event">TechWorld Conference 2026</div></div><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div></div><p class="review-text">"Great conference with top-notch speakers. EventHub made everything so easy from registration to getting my ticket. Highly recommended!"</p></div>
+      <div class="review-card"><div class="review-header"><div class="reviewer-avatar">C</div><div><div class="reviewer-name">Carol Williams</div><div class="reviewer-event">International Food &amp; Wine Festival</div></div><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div><p class="review-text">"The food festival was a dream come true! So many amazing vendors and cuisines. The EventHub app made navigation a breeze."</p></div>
+      <div class="review-card"><div class="review-header"><div class="reviewer-avatar">D</div><div><div class="reviewer-name">David Brown</div><div class="reviewer-event">National Football Championship</div></div><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div><p class="review-text">"What a game! The atmosphere was electrifying. Booking through EventHub was seamless and the seat selection feature was excellent."</p></div>
+      <div class="review-card"><div class="review-header"><div class="reviewer-avatar">E</div><div><div class="reviewer-name">Emma Davis</div><div class="reviewer-event">Contemporary Art Exhibition</div></div><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div></div><p class="review-text">"Stunning exhibition with world-class artworks. The timed entry system via EventHub helped avoid crowds. A wonderful experience overall."</p></div>
+      <div class="review-card"><div class="review-header"><div class="reviewer-avatar">F</div><div><div class="reviewer-name">Frank Miller</div><div class="reviewer-event">Startup Pitch Competition</div></div><div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div><p class="review-text">"Met incredible entrepreneurs and investors. The pitches were inspiring. EventHub's reminder system ensured I didn't miss a single session!"</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-container">
+    <div class="cta-content">
+      <h2>Ready to Create Memories?</h2>
+      <p>Join thousands of event-goers and book your next unforgettable experience today. It's free to sign up!</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-primary btn-lg"><i class="fas fa-user-plus"></i> Create Free Account</a>
+        <a href="events.html" class="btn btn-outline btn-lg"><i class="fas fa-calendar-alt"></i> Browse Events</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-body">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo"><i class="fas fa-calendar-star"></i> Event<strong>Hub</strong></a>
+        <p>Your premier destination for discovering and booking amazing events. Music, tech, sports, arts and more — all in one place.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="events.html"><i class="fas fa-chevron-right"></i> All Events</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="login.html"><i class="fas fa-chevron-right"></i> Login</a></li>
+          <li><a href="register.html"><i class="fas fa-chevron-right"></i> Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Event Categories</h4>
+        <ul>
+          <li><a href="events.html"><i class="fas fa-music"></i> Music</a></li>
+          <li><a href="events.html"><i class="fas fa-microchip"></i> Technology</a></li>
+          <li><a href="events.html"><i class="fas fa-futbol"></i> Sports</a></li>
+          <li><a href="events.html"><i class="fas fa-palette"></i> Arts</a></li>
+          <li><a href="events.html"><i class="fas fa-utensils"></i> Food</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> 123 Event Street, SriLanka</li>
+          <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+          <li><i class="fas fa-envelope"></i> info@eventhub.com</li>
+          <li><i class="fas fa-clock"></i> Mon–Fri: 9 AM – 6 PM EST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 EventHub. All rights reserved. Built with <i class="fas fa-heart text-danger"></i> for event lovers.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

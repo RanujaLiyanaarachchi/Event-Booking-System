@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+    .admin-sidebar{background:var(--dark);color:#fff;padding:1.5rem 0}
+    .admin-sidebar .sidebar-header{padding:0 1.5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    .admin-sidebar h3{font-size:1rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1rem}
+    .sidebar-nav{list-style:none;padding:1rem 0;margin:0}
+    .sidebar-nav li a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.5rem;color:rgba(255,255,255,.75);text-decoration:none;font-size:.9rem;transition:all .2s}
+    .sidebar-nav li a:hover,.sidebar-nav li a.active{background:rgba(255,255,255,.1);color:#fff;border-left:3px solid var(--primary)}
+    .sidebar-nav li a i{width:18px;text-align:center}
+    .admin-main{padding:2rem;background:var(--grey-1)}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+    .admin-header h2{font-size:1.6rem}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem}
+    .stat-card{background:#fff;border-radius:14px;padding:1.25rem;display:flex;align-items:center;gap:1rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .stat-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff}
+    .stat-info span{font-size:.82rem;color:var(--text-muted)}
+    .stat-info strong{display:block;font-size:1.5rem;font-weight:800}
+    .admin-grid{display:grid;grid-template-columns:1fr 380px;gap:1.5rem}
+    .card-admin{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .card-admin h4{margin-bottom:1rem;font-size:1rem}
+    .table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .table th{background:var(--grey-2);text-align:left;padding:.6rem .9rem;font-weight:600;color:var(--text-muted)}
+    .table td{padding:.65rem .9rem;border-bottom:1px solid var(--grey-2);vertical-align:middle}
+    .table tr:last-child td{border-bottom:none}
+    .badge{padding:.25rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+    .badge-success{background:#d1fae5;color:#065f46}
+    .badge-warning{background:#fef3c7;color:#92400e}
+    .badge-danger{background:#fee2e2;color:#991b1b}
+    .badge-info{background:#dbeafe;color:#1e40af}
+    .cat-bar{margin-bottom:.75rem}
+    .cat-bar-top{display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:.3rem}
+    .bar-bg{background:var(--grey-2);border-radius:20px;height:8px}
+    .bar-fill{height:8px;border-radius:20px}
+    .user-row{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--grey-2)}
+    .user-row:last-child{border-bottom:none}
+    .avatar-sm{width:36px;height:36px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .user-row-info span{font-size:.8rem;color:var(--text-muted)}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:none}.stats-grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../events.html" class="nav-link">Events</a></li>
+      <li><a href="index.html" class="nav-link active">Admin Panel</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-link nav-link-user"><i class="fas fa-user-shield"></i>&nbsp;Admin <i class="fas fa-chevron-down fa-xs"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li class="divider"></li>
+          <li><a href="../logout.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  
+  <aside class="admin-sidebar">
+    <div class="sidebar-header"><h3>Admin Panel</h3></div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+      <li><a href="bookings.html"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+      <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="contacts.html"><i class="fas fa-envelope"></i> Messages <span class="badge badge-danger" style="margin-left:auto">3</span></a></li>
+      <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+    </ul>
+  </aside>
+
+  
+  <main class="admin-main">
+    <div class="admin-header">
+      <div><h2>Dashboard Overview</h2><p style="color:var(--text-muted);font-size:.9rem">Welcome back, Admin! Here's what's happening today.</p></div>
+      <a href="events.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Event</a>
+    </div>
+
+    
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><span>Total Events</span><strong>10</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fas fa-ticket-alt"></i></div><div class="stat-info"><span>Total Bookings</span><strong>10</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fas fa-users"></i></div><div class="stat-info"><span>Registered Users</span><strong>10</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb)"><i class="fas fa-dollar-sign"></i></div><div class="stat-info"><span>Total Revenue</span><strong>LKR. 994.46</strong></div></div>
+    </div>
+
+    <div class="admin-grid">
+      
+      <div class="card-admin">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <h4><i class="fas fa-ticket-alt" style="color:var(--primary)"></i> Recent Bookings</h4>
+          <a href="bookings.html" class="btn btn-outline-primary btn-xs">View All</a>
+        </div>
+        <div style="overflow-x:auto">
+        <table class="table">
+          <thead><tr><th>ID</th><th>User</th><th>Event</th><th>Tickets</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#BK-0001</td><td>Alice J.</td><td>Summer Music Festival</td><td>2</td><td>LKR. 179.98</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>#BK-0002</td><td>Bob S.</td><td>TechWorld Conference</td><td>1</td><td>LKR. 199.50</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            <tr><td>#BK-0003</td><td>Carol W.</td><td>National Football Champ.</td><td>3</td><td>LKR. 450.00</td><td><span class="badge badge-danger">Cancelled</span></td></tr>
+            <tr><td>#BK-0004</td><td>David B.</td><td>Food &amp; Wine Festival</td><td>2</td><td>LKR. 150.00</td><td><span class="badge badge-warning">Pending</span></td></tr>
+            <tr><td>#BK-0005</td><td>Eva M.</td><td>Contemporary Art Exh.</td><td>1</td><td>LKR. 35.00</td><td><span class="badge badge-info">Attended</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      
+      <div>
+        
+        <div class="card-admin" style="margin-bottom:1.5rem">
+          <h4><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Events by Category</h4>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Music</span><span>2</span></div><div class="bar-bg"><div class="bar-fill" style="width:20%;background:#ff6384"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Technology</span><span>2</span></div><div class="bar-bg"><div class="bar-fill" style="width:20%;background:#36a2eb"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Sports</span><span>1</span></div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#4bc0c0"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Arts &amp; Culture</span><span>1</span></div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#ff9f40"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Food &amp; Drink</span><span>1</span></div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#9966ff"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Business</span><span>1</span></div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#c084fc"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Health &amp; Wellness</span><span>1</span></div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#34d399"></div></div></div>
+          <div class="cat-bar"><div class="cat-bar-top"><span>Education</span><span>1</span></div><div class="bar-bg"><div class="bar-fill" style="width:10%;background:#fbbf24"></div></div></div>
+        </div>
+
+        
+        <div class="card-admin">
+          <h4><i class="fas fa-user-plus" style="color:var(--primary)"></i> Recent Sign-ups</h4>
+          <div class="user-row"><div class="avatar-sm">A</div><div class="user-row-info"><strong style="font-size:.88rem">Alice Johnson</strong><br><span>alice@example.com</span></div><span class="badge badge-info" style="margin-left:auto">New</span></div>
+          <div class="user-row"><div class="avatar-sm" style="background:#dbeafe;color:#3b82f6">B</div><div class="user-row-info"><strong style="font-size:.88rem">Bob Smith</strong><br><span>bob@example.com</span></div></div>
+          <div class="user-row"><div class="avatar-sm" style="background:#fef3c7;color:#d97706">C</div><div class="user-row-info"><strong style="font-size:.88rem">Carol White</strong><br><span>carol@example.com</span></div></div>
+          <div class="user-row"><div class="avatar-sm" style="background:#d1fae5;color:#059669">D</div><div class="user-row-info"><strong style="font-size:.88rem">David Brown</strong><br><span>david@example.com</span></div></div>
+          <div class="user-row"><div class="avatar-sm" style="background:#ede9fe;color:#7c3aed">E</div><div class="user-row-info"><strong style="font-size:.88rem">Eva Martinez</strong><br><span>eva@example.com</span></div></div>
+          <a href="users.html" class="btn btn-outline-primary btn-xs" style="width:100%;margin-top:.75rem;justify-content:center">View All Users</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

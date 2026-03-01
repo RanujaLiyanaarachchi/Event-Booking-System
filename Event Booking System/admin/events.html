@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Events | Admin – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+    .admin-sidebar{background:var(--dark);color:#fff;padding:1.5rem 0}
+    .admin-sidebar .sidebar-header{padding:0 1.5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    .admin-sidebar h3{font-size:1rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1rem}
+    .sidebar-nav{list-style:none;padding:1rem 0;margin:0}
+    .sidebar-nav li a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.5rem;color:rgba(255,255,255,.75);text-decoration:none;font-size:.9rem;transition:all .2s}
+    .sidebar-nav li a:hover,.sidebar-nav li a.active{background:rgba(255,255,255,.1);color:#fff;border-left:3px solid var(--primary)}
+    .sidebar-nav li a i{width:18px;text-align:center}
+    .admin-main{padding:2rem;background:var(--grey-1)}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+    .admin-header h2{font-size:1.5rem}
+    .card-admin{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:1.5rem}
+    .table-toolbar{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+    .table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .table th{background:var(--grey-2);text-align:left;padding:.65rem .9rem;font-weight:600;color:var(--text-muted);white-space:nowrap}
+    .table td{padding:.65rem .9rem;border-bottom:1px solid var(--grey-2);vertical-align:middle}
+    .table tr:last-child td{border-bottom:none}
+    .table tr:hover{background:var(--grey-1)}
+    .badge{padding:.25rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+    .badge-success{background:#d1fae5;color:#065f46}
+    .badge-warning{background:#fef3c7;color:#92400e}
+    .badge-danger{background:#fee2e2;color:#991b1b}
+    .badge-secondary{background:var(--grey-2);color:var(--text-muted)}
+    .action-btns{display:flex;gap:.4rem}
+    .btn-icon{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;display:none}
+    .modal-overlay.active{display:flex}
+    .modal{background:#fff;border-radius:18px;padding:2rem;width:100%;max-width:620px;max-height:90vh;overflow-y:auto}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+    .modal-header h3{font-size:1.2rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .form-group{margin-bottom:1rem}
+    .form-group label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.35rem}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:none}.form-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../events.html" class="nav-link">Events</a></li>
+      <li><a href="index.html" class="nav-link active">Admin Panel</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-link nav-link-user"><i class="fas fa-user-shield"></i>&nbsp;Admin <i class="fas fa-chevron-down fa-xs"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li class="divider"></li>
+          <li><a href="../logout.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header"><h3>Admin Panel</h3></div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="events.html" class="active"><i class="fas fa-calendar-alt"></i> Events</a></li>
+      <li><a href="bookings.html"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+      <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="contacts.html"><i class="fas fa-envelope"></i> Messages <span class="badge badge-danger" style="margin-left:auto">3</span></a></li>
+      <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div><h2><i class="fas fa-calendar-alt" style="color:var(--primary)"></i> Manage Events</h2><p style="color:var(--text-muted);font-size:.88rem">10 events in database</p></div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('addModal')"><i class="fas fa-plus"></i> Add New Event</button>
+    </div>
+
+    <div class="card-admin">
+      <div class="table-toolbar">
+        <input type="text" id="tableSearch" class="form-control" placeholder="Search events…" style="max-width:260px">
+        <select class="form-control" style="max-width:160px" onchange="filterCategory(this.value)">
+          <option value="">All Categories</option>
+          <option value="Music">Music</option>
+          <option value="Technology">Technology</option>
+          <option value="Sports">Sports</option>
+          <option value="Arts">Arts &amp; Culture</option>
+          <option value="Food">Food &amp; Drink</option>
+          <option value="Business">Business</option>
+          <option value="Health">Health &amp; Wellness</option>
+          <option value="Education">Education</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="table" id="eventsTable">
+        <thead><tr><th>#</th><th>Title</th><th>Category</th><th>Date</th><th>City</th><th>Price</th><th>Seats Left</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Annual Summer Music Festival</td><td>Music</td><td>Jun 15, 2026</td><td>New York</td><td>LKR. 89.99</td><td>248/300</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" title="Edit" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" title="Delete" onclick="confirmDelete('Annual Summer Music Festival')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>2</td><td>TechWorld Conference 2026</td><td>Technology</td><td>Jul 20, 2026</td><td>San Francisco</td><td>LKR. 199.50</td><td>180/200</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('TechWorld Conference 2026')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>3</td><td>National Football Championship</td><td>Sports</td><td>Aug 5, 2026</td><td>New Jersey</td><td>LKR. 150.00</td><td>500/1000</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('National Football Championship')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>4</td><td>Contemporary Art Exhibition</td><td>Arts &amp; Culture</td><td>May 10, 2026</td><td>Chicago</td><td>LKR. 35.00</td><td>90/120</td><td><span class="badge badge-warning">Upcoming</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('Contemporary Art Exhibition')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>5</td><td>International Food &amp; Wine Festival</td><td>Food &amp; Drink</td><td>Sep 12, 2026</td><td>New York</td><td>LKR. 75.00</td><td>320/400</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('International Food & Wine Festival')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>6</td><td>Startup Pitch Competition</td><td>Business</td><td>Apr 25, 2026</td><td>Boston</td><td>LKR. 50.00</td><td>95/150</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('Startup Pitch Competition')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>7</td><td>Yoga &amp; Wellness Retreat</td><td>Health &amp; Wellness</td><td>Jun 28, 2026</td><td>Austin</td><td>LKR. 120.00</td><td>38/50</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('Yoga & Wellness Retreat')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>8</td><td>Online Marketing Masterclass</td><td>Education</td><td>Mar 15, 2026</td><td>Virtual</td><td>LKR. 25.00</td><td>445/500</td><td><span class="badge badge-secondary">Past</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('Online Marketing Masterclass')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>9</td><td>Jazz Night Under the Stars</td><td>Music</td><td>Apr 18, 2026</td><td>Miami</td><td>LKR. 55.00</td><td>170/200</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('Jazz Night Under the Stars')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>10</td><td>Marathon City Run 2026</td><td>Sports</td><td>May 30, 2026</td><td>Chicago</td><td>Free</td><td>1100/2000</td><td><span class="badge badge-success">Active</span></td><td class="action-btns"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="openModal('editModal')"><i class="fas fa-edit"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="confirmDelete('Marathon City Run 2026')"><i class="fas fa-trash"></i></button></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fas fa-plus-circle" style="color:var(--primary)"></i> Add New Event</h3><button onclick="closeModal('addModal')" style="border:none;background:none;font-size:1.2rem;cursor:pointer">&times;</button></div>
+    <form onsubmit="saveEvent(event)">
+      <div class="form-group"><label>Event Title *</label><input type="text" class="form-control" placeholder="e.g., Annual Summer Concert" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>Category *</label><select class="form-control" required><option value="">Select…</option><option>Music</option><option>Technology</option><option>Sports</option><option>Arts &amp; Culture</option><option>Food &amp; Drink</option><option>Business</option><option>Health &amp; Wellness</option><option>Education</option></select></div>
+        <div class="form-group"><label>Price (LKR.) *</label><input type="number" class="form-control" placeholder="0 for free" min="0" step="0.01" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Event Date *</label><input type="date" class="form-control" required></div>
+        <div class="form-group"><label>Venue / City *</label><input type="text" class="form-control" placeholder="e.g., Madison Square Garden, NYC" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Total Seats *</label><input type="number" class="form-control" placeholder="100" min="1" required></div>
+        <div class="form-group"><label>Status</label><select class="form-control"><option value="active">Active</option><option value="upcoming">Upcoming</option><option value="cancelled">Cancelled</option></select></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea class="form-control" rows="3" placeholder="Brief event description…"></textarea></div>
+      <div style="display:flex;gap:1rem;justify-content:flex-end">
+        <button type="button" class="btn btn-outline-primary" onclick="closeModal('addModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fas fa-edit" style="color:var(--primary)"></i> Edit Event</h3><button onclick="closeModal('editModal')" style="border:none;background:none;font-size:1.2rem;cursor:pointer">&times;</button></div>
+    <form onsubmit="saveEvent(event)">
+      <div class="form-group"><label>Event Title *</label><input type="text" class="form-control" value="Annual Summer Music Festival" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>Category *</label><select class="form-control"><option value="Music" selected>Music</option><option>Technology</option><option>Sports</option><option>Arts &amp; Culture</option><option>Food &amp; Drink</option><option>Business</option><option>Health &amp; Wellness</option><option>Education</option></select></div>
+        <div class="form-group"><label>Price (LKR.)</label><input type="number" class="form-control" value="89.99" min="0" step="0.01"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Event Date</label><input type="date" class="form-control" value="2026-06-15"></div>
+        <div class="form-group"><label>Venue / City</label><input type="text" class="form-control" value="Madison Square Garden, New York"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Total Seats</label><input type="number" class="form-control" value="300"></div>
+        <div class="form-group"><label>Status</label><select class="form-control"><option value="active" selected>Active</option><option>Upcoming</option><option>Cancelled</option></select></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea class="form-control" rows="3">Experience the best live music performances this summer with top artists from around the world.</textarea></div>
+      <div style="display:flex;gap:1rem;justify-content:flex-end">
+        <button type="button" class="btn btn-outline-primary" onclick="closeModal('editModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Update Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function openModal(id){document.getElementById(id).classList.add('active')}
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+function saveEvent(e){e.preventDefault();closeModal('addModal');closeModal('editModal');alert('Event saved! (In a live app this would update the database.)');}
+function confirmDelete(name){if(confirm('Delete event "'+name+'"?\nThis cannot be undone.'))alert('Deleted! (In a live app this would remove from the database.)')}
+function filterCategory(val){document.querySelectorAll('#eventsTable tbody tr').forEach(r=>{r.style.display=(!val||r.cells[2].textContent.trim().indexOf(val)>-1)?'':'none'})}
+window.addEventListener('click',function(e){document.querySelectorAll('.modal-overlay').forEach(m=>{if(e.target===m)m.classList.remove('active')})})
+</script>
+</body>
+</html>

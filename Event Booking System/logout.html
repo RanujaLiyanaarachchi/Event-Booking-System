@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logged Out | EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .logout-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-light) 0%, #fff 100%);
+    }
+    .logout-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(99,102,241,.12);
+    }
+    .logout-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .logout-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: .5rem;
+    }
+    .logout-card p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .countdown {
+      font-size: .85rem;
+      color: var(--text-muted);
+      margin-top: 1.25rem;
+    }
+    .countdown strong {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+<div class="logout-page">
+  <div class="logout-card">
+    <div class="logout-icon"><i class="fas fa-sign-out-alt"></i></div>
+    <h2>You've been logged out</h2>
+    <p>Thank you for visiting EventHub. See you soon!</p>
+    <div class="logout-btns">
+      <a href="login.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Sign Back In</a>
+      <a href="index.html" class="btn btn-outline-primary"><i class="fas fa-home"></i> Home</a>
+    </div>
+    <p class="countdown">Redirecting to login in <strong id="sec">4</strong> seconds…</p>
+  </div>
+</div>
+<script>
+  var s = 4;
+  var t = setInterval(function() {
+    s--;
+    document.getElementById('sec').textContent = s;
+    if (s <= 0) { clearInterval(t); window.location.href = 'login.html'; }
+  }, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Messages | Admin – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+    .admin-sidebar{background:var(--dark);color:#fff;padding:1.5rem 0}
+    .admin-sidebar .sidebar-header{padding:0 1.5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    .admin-sidebar h3{font-size:1rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1rem}
+    .sidebar-nav{list-style:none;padding:1rem 0;margin:0}
+    .sidebar-nav li a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.5rem;color:rgba(255,255,255,.75);text-decoration:none;font-size:.9rem;transition:all .2s}
+    .sidebar-nav li a:hover,.sidebar-nav li a.active{background:rgba(255,255,255,.1);color:#fff;border-left:3px solid var(--primary)}
+    .sidebar-nav li a i{width:18px;text-align:center}
+    .admin-main{padding:2rem;background:var(--grey-1)}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+    .card-admin{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:1.5rem}
+    .filter-tabs{display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap}
+    .filter-tab{padding:.5rem 1.1rem;border-radius:20px;border:none;cursor:pointer;font-size:.85rem;font-weight:500;background:var(--grey-2);color:var(--text-muted);transition:all .2s}
+    .filter-tab.active,.filter-tab:hover{background:var(--primary);color:#fff}
+    .table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .table th{background:var(--grey-2);text-align:left;padding:.65rem .9rem;font-weight:600;color:var(--text-muted);white-space:nowrap}
+    .table td{padding:.65rem .9rem;border-bottom:1px solid var(--grey-2);vertical-align:middle}
+    .table tr:last-child td{border-bottom:none}
+    .table tr:hover{background:var(--grey-1)}
+    .table tr.unread{font-weight:600}
+    .badge{padding:.25rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+    .badge-new{background:#fee2e2;color:#991b1b}
+    .badge-read{background:var(--grey-2);color:var(--text-muted)}
+    .badge-replied{background:#d1fae5;color:#065f46}
+    .badge-danger{background:#fee2e2;color:#991b1b}
+    .btn-icon{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;transition:.2s}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:9999;padding:1rem}
+    .modal-overlay.active{display:flex}
+    .modal{background:#fff;border-radius:18px;padding:2rem;width:100%;max-width:520px}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:none}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../events.html" class="nav-link">Events</a></li>
+      <li><a href="index.html" class="nav-link active">Admin Panel</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-link nav-link-user"><i class="fas fa-user-shield"></i>&nbsp;Admin <i class="fas fa-chevron-down fa-xs"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li class="divider"></li>
+          <li><a href="../logout.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header"><h3>Admin Panel</h3></div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+      <li><a href="bookings.html"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+      <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="contacts.html" class="active"><i class="fas fa-envelope"></i> Messages <span class="badge badge-danger" style="margin-left:auto">3</span></a></li>
+      <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div><h2><i class="fas fa-envelope" style="color:var(--primary)"></i> Manage Messages</h2><p style="color:var(--text-muted);font-size:.88rem">5 messages — 3 new</p></div>
+    </div>
+
+    <div class="card-admin">
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterMsg('all',this)">All (5)</button>
+        <button class="filter-tab" onclick="filterMsg('new',this)">New (3)</button>
+        <button class="filter-tab" onclick="filterMsg('read',this)">Read (1)</button>
+        <button class="filter-tab" onclick="filterMsg('replied',this)">Replied (1)</button>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="table" id="msgTable">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr class="unread" data-status="new"><td>1</td><td>John Carter</td><td>john@example.com</td><td>Booking cancellation refund question</td><td>Mar 18, 2026</td><td><span class="badge badge-new">New</span></td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" title="View" onclick="viewMsg('John Carter','john@example.com','Booking cancellation refund question','Hi, I cancelled my booking for the Summer Music Festival 3 days ago and have not received my refund yet. Could you please check on this for me? My booking ID is BK-2026-0001. Thank you.')"><i class="fas fa-eye"></i></button><button class="btn-icon" style="background:#d1fae5;color:#065f46" title="Mark Replied" onclick="markReplied(this)"><i class="fas fa-reply"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteMsg(this)"><i class="fas fa-trash"></i></button></td></tr>
+          <tr class="unread" data-status="new"><td>2</td><td>Sandra Green</td><td>sandra@example.com</td><td>Group booking discount inquiry</td><td>Mar 19, 2026</td><td><span class="badge badge-new">New</span></td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="viewMsg('Sandra Green','sandra@example.com','Group booking discount inquiry','Hello EventHub team! We are a company of 20 people looking to attend TechWorld Conference 2026. Do you offer any group discounts for bulk ticket purchases? We would love to hear from you.')"><i class="fas fa-eye"></i></button><button class="btn-icon" style="background:#d1fae5;color:#065f46" onclick="markReplied(this)"><i class="fas fa-reply"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteMsg(this)"><i class="fas fa-trash"></i></button></td></tr>
+          <tr class="unread" data-status="new"><td>3</td><td>Marcus Liu</td><td>marcus@example.com</td><td>Unable to download my ticket PDF</td><td>Mar 20, 2026</td><td><span class="badge badge-new">New</span></td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="viewMsg('Marcus Liu','marcus@example.com','Unable to download my ticket PDF','I purchased tickets for the Yoga & Wellness Retreat but when I click the download button in my dashboard, nothing happens. I am using Chrome on Windows. Please help!')"><i class="fas fa-eye"></i></button><button class="btn-icon" style="background:#d1fae5;color:#065f46" onclick="markReplied(this)"><i class="fas fa-reply"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteMsg(this)"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-status="read"><td>4</td><td>Priya Patel</td><td>priya@example.com</td><td>Request to feature my event</td><td>Mar 15, 2026</td><td><span class="badge badge-read">Read</span></td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="viewMsg('Priya Patel','priya@example.com','Request to feature my event','Hi, I am organizing a cultural dance workshop in April and would like to list it on EventHub. Could you tell me the process for event organizers to submit their events? Thank you!')"><i class="fas fa-eye"></i></button><button class="btn-icon" style="background:#d1fae5;color:#065f46" onclick="markReplied(this)"><i class="fas fa-reply"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteMsg(this)"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-status="replied"><td>5</td><td>Tom Bradley</td><td>tom@example.com</td><td>Payment failed twice — still charged</td><td>Mar 12, 2026</td><td><span class="badge badge-replied">Replied</span></td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#dbeafe;color:#3b82f6" onclick="viewMsg('Tom Bradley','tom@example.com','Payment failed twice — still charged','My payment failed twice when booking tickets for the Food & Wine Festival, but my bank statement shows two charges. I need a refund immediately. Please help!')"><i class="fas fa-eye"></i></button><button class="btn-icon" style="background:#d1fae5;color:#065f46" onclick="markReplied(this)"><i class="fas fa-reply"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteMsg(this)"><i class="fas fa-trash"></i></button></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="viewModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fas fa-envelope-open" style="color:var(--primary)"></i> Message</h3><button onclick="closeModal()" style="border:none;background:none;font-size:1.4rem;cursor:pointer">&times;</button></div>
+    <div style="margin-bottom:.75rem"><span style="font-size:.83rem;color:var(--text-muted)">From:</span> <strong id="msgFrom"></strong> &lt;<span id="msgEmail" style="color:var(--primary)"></span>&gt;</div>
+    <div style="margin-bottom:.75rem"><span style="font-size:.83rem;color:var(--text-muted)">Subject:</span> <strong id="msgSubject"></strong></div>
+    <hr style="margin:1rem 0;border-color:var(--grey-2)">
+    <p id="msgBody" style="line-height:1.7;color:var(--text-body);font-size:.92rem"></p>
+    <hr style="margin:1rem 0;border-color:var(--grey-2)">
+    <div class="form-group"><label style="font-size:.85rem;font-weight:600">Reply</label><textarea class="form-control" rows="3" placeholder="Type your reply…"></textarea></div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end">
+      <button class="btn btn-outline-primary" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="sendReply()"><i class="fas fa-paper-plane"></i> Send Reply</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function filterMsg(status, btn){
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#msgTable tbody tr').forEach(function(r){
+    r.style.display=(status==='all'||r.dataset.status===status)?'':'none';
+  });
+}
+function viewMsg(name,email,subject,body){
+  document.getElementById('msgFrom').textContent=name;
+  document.getElementById('msgEmail').textContent=email;
+  document.getElementById('msgSubject').textContent=subject;
+  document.getElementById('msgBody').textContent=body;
+  document.getElementById('viewModal').classList.add('active');
+}
+function closeModal(){document.getElementById('viewModal').classList.remove('active')}
+function sendReply(){alert('Reply sent! (In a live app this would email the user.)');closeModal();}
+function markReplied(btn){var row=btn.closest('tr');row.dataset.status='replied';var badge=row.querySelector('.badge');badge.textContent='Replied';badge.className='badge badge-replied';row.classList.remove('unread');alert('Marked as replied.')}
+function deleteMsg(btn){if(confirm('Delete this message?')){btn.closest('tr').remove();alert('Message deleted.')}}
+window.addEventListener('click',function(e){if(e.target===document.getElementById('viewModal'))closeModal()})
+</script>
+</body>
+</html>

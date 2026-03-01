@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users | Admin – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+    .admin-sidebar{background:var(--dark);color:#fff;padding:1.5rem 0}
+    .admin-sidebar .sidebar-header{padding:0 1.5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    .admin-sidebar h3{font-size:1rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1rem}
+    .sidebar-nav{list-style:none;padding:1rem 0;margin:0}
+    .sidebar-nav li a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.5rem;color:rgba(255,255,255,.75);text-decoration:none;font-size:.9rem;transition:all .2s}
+    .sidebar-nav li a:hover,.sidebar-nav li a.active{background:rgba(255,255,255,.1);color:#fff;border-left:3px solid var(--primary)}
+    .sidebar-nav li a i{width:18px;text-align:center}
+    .admin-main{padding:2rem;background:var(--grey-1)}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem}
+    .stat-card{background:#fff;border-radius:14px;padding:1.25rem;display:flex;align-items:center;gap:1rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .stat-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff}
+    .stat-info span{font-size:.82rem;color:var(--text-muted)}
+    .stat-info strong{display:block;font-size:1.5rem;font-weight:800}
+    .card-admin{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .table-toolbar{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+    .table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .table th{background:var(--grey-2);text-align:left;padding:.65rem .9rem;font-weight:600;color:var(--text-muted);white-space:nowrap}
+    .table td{padding:.65rem .9rem;border-bottom:1px solid var(--grey-2);vertical-align:middle}
+    .table tr:last-child td{border-bottom:none}
+    .table tr:hover{background:var(--grey-1)}
+    .badge{padding:.25rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+    .badge-success{background:#d1fae5;color:#065f46}
+    .badge-warning{background:#fef3c7;color:#92400e}
+    .badge-danger{background:#fee2e2;color:#991b1b}
+    .badge-info{background:#dbeafe;color:#1e40af}
+    .badge-purple{background:#ede9fe;color:#5b21b6}
+    .btn-icon{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s}
+    .avatar-xs{width:32px;height:32px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:none}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../events.html" class="nav-link">Events</a></li>
+      <li><a href="index.html" class="nav-link active">Admin Panel</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-link nav-link-user"><i class="fas fa-user-shield"></i>&nbsp;Admin <i class="fas fa-chevron-down fa-xs"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li class="divider"></li>
+          <li><a href="../logout.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header"><h3>Admin Panel</h3></div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+      <li><a href="bookings.html"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+      <li><a href="users.html" class="active"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="contacts.html"><i class="fas fa-envelope"></i> Messages <span class="badge badge-danger" style="margin-left:auto">3</span></a></li>
+      <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div><h2><i class="fas fa-users" style="color:var(--primary)"></i> Manage Users</h2><p style="color:var(--text-muted);font-size:.88rem">10 registered users</p></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><i class="fas fa-users"></i></div><div class="stat-info"><span>Total Users</span><strong>10</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fas fa-user-check"></i></div><div class="stat-info"><span>Active Users</span><strong>9</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="fas fa-user-shield"></i></div><div class="stat-info"><span>Admins</span><strong>1</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb)"><i class="fas fa-user-plus"></i></div><div class="stat-info"><span>New This Month</span><strong>5</strong></div></div>
+    </div>
+
+    <div class="card-admin">
+      <div class="table-toolbar">
+        <input type="text" id="tableSearch" class="form-control" placeholder="Search users…" style="max-width:260px">
+        <select class="form-control" style="max-width:140px" onchange="filterRole(this.value)">
+          <option value="">All Roles</option>
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="table" id="usersTable">
+        <thead><tr><th>#</th><th>User</th><th>Email</th><th>Phone</th><th>Role</th><th>Bookings</th><th>Joined</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr data-role="admin"><td>1</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#fee2e2;color:#ef4444">A</span>Admin User</div></td><td>admin@eventbooking.com</td><td>+1 555-0000</td><td><span class="badge badge-danger">Admin</span></td><td>0</td><td>Jan 2026</td><td><span style="font-size:.8rem;color:var(--text-muted)">(your account)</span></td></tr>
+          <tr data-role="user"><td>2</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs">A</span>Alice Johnson</div></td><td>alice@example.com</td><td>+1 555-1001</td><td><span class="badge badge-info">User</span></td><td>4</td><td>Jan 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" title="Toggle Admin" onclick="toggleRole(this,'Alice Johnson')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Alice Johnson')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>3</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#dbeafe;color:#3b82f6">B</span>Bob Smith</div></td><td>bob@example.com</td><td>+1 555-1002</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Jan 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Bob Smith')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Bob Smith')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>4</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#fef3c7;color:#d97706">C</span>Carol White</div></td><td>carol@example.com</td><td>+1 555-1003</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Jan 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Carol White')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Carol White')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>5</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#d1fae5;color:#059669">D</span>David Brown</div></td><td>david@example.com</td><td>+1 555-1004</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Jan 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'David Brown')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('David Brown')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>6</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#ede9fe;color:#7c3aed">E</span>Eva Martinez</div></td><td>eva@example.com</td><td>+1 555-1005</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Feb 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Eva Martinez')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Eva Martinez')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>7</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#fce7f3;color:#be185d">F</span>Frank Davis</div></td><td>frank@example.com</td><td>+1 555-1006</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Feb 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Frank Davis')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Frank Davis')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>8</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#ecfdf5;color:#047857">G</span>Grace Lee</div></td><td>grace@example.com</td><td>+1 555-1007</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Feb 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Grace Lee')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Grace Lee')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>9</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#fff7ed;color:#c2410c">H</span>Henry Wilson</div></td><td>henry@example.com</td><td>+1 555-1008</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Mar 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Henry Wilson')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Henry Wilson')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr data-role="user"><td>10</td><td><div style="display:flex;align-items:center;gap:.5rem"><span class="avatar-xs" style="background:#f0fdf4;color:#166534">I</span>Iris Chen</div></td><td>iris@example.com</td><td>+1 555-1009</td><td><span class="badge badge-info">User</span></td><td>1</td><td>Mar 2026</td><td style="display:flex;gap:.4rem"><button class="btn-icon" style="background:#fef3c7;color:#d97706" onclick="toggleRole(this,'Iris Chen')"><i class="fas fa-user-shield"></i></button><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteUser('Iris Chen')"><i class="fas fa-trash"></i></button></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleRole(btn,name){alert('Role toggled for '+name+' (In a live app this would update the database.)')}
+function deleteUser(name){if(confirm('Delete user "'+name+'"?\nAll their bookings will also be removed.'))alert('Deleted! (In a live app this would remove from the database.)')}
+function filterRole(val){document.querySelectorAll('#usersTable tbody tr').forEach(function(r){r.style.display=(!val||r.dataset.role===val)?'':'none'})}
+</script>
+</body>
+</html>

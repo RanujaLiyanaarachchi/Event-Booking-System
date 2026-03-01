@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="events.html" class="nav-link">Events</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="login.html" class="nav-link">Login</a></li>
+      <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="auth-layout">
+  
+  <div class="auth-panel">
+    <div class="auth-panel-content">
+      <div class="auth-brand"><i class="fas fa-calendar-star"></i> Event<strong>Hub</strong></div>
+      <h2>Join EventHub Today!</h2>
+      <p>Create your free account and unlock a world of amazing events. Booking takes less than 2 minutes.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><i class="fas fa-bolt"></i><span>Instant booking confirmation</span></div>
+        <div class="auth-feature"><i class="fas fa-mobile-alt"></i><span>Digital e-tickets on your phone</span></div>
+        <div class="auth-feature"><i class="fas fa-percentage"></i><span>Exclusive member discounts</span></div>
+        <div class="auth-feature"><i class="fas fa-heart"></i><span>Save favourite events</span></div>
+      </div>
+      <div style="margin-top:2rem;padding:1rem;background:rgba(255,255,255,.1);border-radius:var(--radius)">
+        <div style="font-size:.9rem;font-weight:600">Already have an account?</div>
+        <a href="login.html" class="btn btn-outline btn-sm" style="margin-top:.5rem;border-color:rgba(255,255,255,.5);color:#fff">Sign In Instead</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <h1>Create Account</h1>
+      <p class="auth-subtitle">Already have one? <a href="login.html">Sign in here</a></p>
+
+      <form action="dashboard.html" data-validate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full_name">Full Name <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="full_name" name="full_name" class="form-control" placeholder="Alice Johnson" required autocomplete="name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (555) 000-0000" autocomplete="tel">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <div class="input-group">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="password" name="password" class="form-control" placeholder="Min. 8 characters" required minlength="8" autocomplete="new-password">
+              <button type="button" class="toggle-password" data-target="password"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="password-strength">
+              <div class="password-strength-bar"><div class="password-strength-fill" id="passwordStrengthFill"></div></div>
+              <span id="passwordStrengthText"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Repeat password" required data-match="password" autocomplete="new-password">
+              <button type="button" class="toggle-password" data-target="confirm_password"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Interests (select all that apply)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem">
+            <label class="form-check"><input type="checkbox" name="interests[]" value="music"> <span>🎵 Music &amp; Concerts</span></label>
+            <label class="form-check"><input type="checkbox" name="interests[]" value="tech"> <span>💻 Technology</span></label>
+            <label class="form-check"><input type="checkbox" name="interests[]" value="sports"> <span>⚽ Sports</span></label>
+            <label class="form-check"><input type="checkbox" name="interests[]" value="arts"> <span>🎨 Arts &amp; Culture</span></label>
+            <label class="form-check"><input type="checkbox" name="interests[]" value="food"> <span>🍽️ Food &amp; Drink</span></label>
+            <label class="form-check"><input type="checkbox" name="interests[]" value="wellness"> <span>🧘 Health &amp; Wellness</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="heard_from">How did you hear about us?</label>
+          <select id="heard_from" name="heard_from" class="form-control">
+            <option value="">Select an option…</option>
+            <option>Social Media</option>
+            <option>Friend / Family</option>
+            <option>Search Engine</option>
+            <option>Advertisement</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-check" style="margin-bottom:.75rem">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> <span class="required">*</span></label>
+        </div>
+        <div class="form-check" style="margin-bottom:1.5rem">
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">Send me event recommendations and special offers</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+          <i class="fas fa-user-plus"></i> Create Free Account
+        </button>
+
+        <div class="auth-divider"><span>or sign up with</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+          <button type="button" class="btn btn-outline-primary"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+          <button type="button" class="btn btn-outline-primary"><i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

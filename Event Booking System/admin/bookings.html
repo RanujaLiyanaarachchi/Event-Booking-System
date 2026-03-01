@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Bookings | Admin – EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+    .admin-sidebar{background:var(--dark);color:#fff;padding:1.5rem 0}
+    .admin-sidebar .sidebar-header{padding:0 1.5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    .admin-sidebar h3{font-size:1rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1rem}
+    .sidebar-nav{list-style:none;padding:1rem 0;margin:0}
+    .sidebar-nav li a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.5rem;color:rgba(255,255,255,.75);text-decoration:none;font-size:.9rem;transition:all .2s}
+    .sidebar-nav li a:hover,.sidebar-nav li a.active{background:rgba(255,255,255,.1);color:#fff;border-left:3px solid var(--primary)}
+    .sidebar-nav li a i{width:18px;text-align:center}
+    .admin-main{padding:2rem;background:var(--grey-1)}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem}
+    .stat-card{background:#fff;border-radius:14px;padding:1.25rem;display:flex;align-items:center;gap:1rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .stat-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff}
+    .stat-info span{font-size:.82rem;color:var(--text-muted)}
+    .stat-info strong{display:block;font-size:1.5rem;font-weight:800}
+    .card-admin{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .table-toolbar{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+    .table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .table th{background:var(--grey-2);text-align:left;padding:.65rem .9rem;font-weight:600;color:var(--text-muted);white-space:nowrap}
+    .table td{padding:.65rem .9rem;border-bottom:1px solid var(--grey-2);vertical-align:middle}
+    .table tr:last-child td{border-bottom:none}
+    .table tr:hover{background:var(--grey-1)}
+    .badge{padding:.25rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+    .badge-success{background:#d1fae5;color:#065f46}
+    .badge-warning{background:#fef3c7;color:#92400e}
+    .badge-danger{background:#fee2e2;color:#991b1b}
+    .badge-info{background:#dbeafe;color:#1e40af}
+    .badge-secondary{background:var(--grey-2);color:var(--text-muted)}
+    .btn-icon{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s}
+    @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:none}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../events.html" class="nav-link">Events</a></li>
+      <li><a href="index.html" class="nav-link active">Admin Panel</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-link nav-link-user"><i class="fas fa-user-shield"></i>&nbsp;Admin <i class="fas fa-chevron-down fa-xs"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li class="divider"></li>
+          <li><a href="../logout.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header"><h3>Admin Panel</h3></div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+      <li><a href="bookings.html" class="active"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+      <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="contacts.html"><i class="fas fa-envelope"></i> Messages <span class="badge badge-danger" style="margin-left:auto">3</span></a></li>
+      <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <div><h2><i class="fas fa-ticket-alt" style="color:var(--primary)"></i> Manage Bookings</h2><p style="color:var(--text-muted);font-size:.88rem">10 bookings total</p></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fas fa-check-circle"></i></div><div class="stat-info"><span>Confirmed</span><strong>5</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="fas fa-clock"></i></div><div class="stat-info"><span>Pending</span><strong>2</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626)"><i class="fas fa-times-circle"></i></div><div class="stat-info"><span>Cancelled</span><strong>2</strong></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb)"><i class="fas fa-star"></i></div><div class="stat-info"><span>Attended</span><strong>1</strong></div></div>
+    </div>
+
+    <div class="card-admin">
+      <div class="table-toolbar">
+        <input type="text" id="tableSearch" class="form-control" placeholder="Search bookings…" style="max-width:260px">
+        <select class="form-control" style="max-width:160px" id="statusFilter" onchange="filterStatus()">
+          <option value="">All Statuses</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Pending">Pending</option>
+          <option value="Cancelled">Cancelled</option>
+          <option value="Attended">Attended</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="table" id="bookingsTable">
+        <thead><tr><th>Booking ID</th><th>User</th><th>Event</th><th>Date</th><th>Tickets</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>#BK-2026-0001</td><td>Alice Johnson</td><td>Summer Music Festival</td><td>Jun 15, 2026</td><td>2</td><td>LKR. 179.98</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option selected>Confirmed</option><option>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0001')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0002</td><td>Bob Smith</td><td>TechWorld Conference</td><td>Jul 20, 2026</td><td>1</td><td>LKR. 199.50</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option selected>Confirmed</option><option>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0002')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0003</td><td>Carol White</td><td>National Football Championship</td><td>Aug 5, 2026</td><td>3</td><td>LKR. 450.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option>Confirmed</option><option>Pending</option><option selected>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0003')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0004</td><td>David Brown</td><td>Food &amp; Wine Festival</td><td>Sep 12, 2026</td><td>2</td><td>LKR. 150.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option>Confirmed</option><option selected>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0004')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0005</td><td>Eva Martinez</td><td>Contemporary Art Exhibition</td><td>May 10, 2026</td><td>1</td><td>LKR. 35.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option>Confirmed</option><option>Pending</option><option>Cancelled</option><option selected>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0005')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0006</td><td>Frank Davis</td><td>Startup Pitch Competition</td><td>Apr 25, 2026</td><td>2</td><td>LKR. 100.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option selected>Confirmed</option><option>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0006')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0007</td><td>Grace Lee</td><td>Yoga &amp; Wellness Retreat</td><td>Jun 28, 2026</td><td>1</td><td>LKR. 120.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option>Confirmed</option><option selected>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0007')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0008</td><td>Henry Wilson</td><td>Online Marketing Masterclass</td><td>Mar 15, 2026</td><td>3</td><td>LKR. 75.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option selected>Confirmed</option><option>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0008')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0009</td><td>Iris Chen</td><td>Jazz Night Under the Stars</td><td>Apr 18, 2026</td><td>2</td><td>LKR. 110.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option>Confirmed</option><option>Pending</option><option selected>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0009')"><i class="fas fa-trash"></i></button></td></tr>
+          <tr><td>#BK-2026-0010</td><td>Jack Taylor</td><td>Marathon City Run 2026</td><td>May 30, 2026</td><td>1</td><td>LKR. 0.00</td><td><select class="form-control form-control-xs" onchange="updateStatus(this)"><option selected>Confirmed</option><option>Pending</option><option>Cancelled</option><option>Attended</option></select></td><td><button class="btn-icon" style="background:#fee2e2;color:#ef4444" onclick="deleteBooking('#BK-2026-0010')"><i class="fas fa-trash"></i></button></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function updateStatus(el){alert('Status updated to "'+el.value+'" (In a live app this would update the database.)');}
+function deleteBooking(id){if(confirm('Delete booking '+id+'? This cannot be undone.'))alert('Deleted! (In a live app this would remove from the database.)')}
+document.getElementById('statusFilter').addEventListener('change',filterStatus);
+function filterStatus(){
+  var val=document.getElementById('statusFilter').value;
+  document.querySelectorAll('#bookingsTable tbody tr').forEach(function(r){
+    var sel=r.querySelector('select');
+    r.style.display=(!val||sel.value===val)?'':'none';
+  });
+}
+</script>
+</body>
+</html>

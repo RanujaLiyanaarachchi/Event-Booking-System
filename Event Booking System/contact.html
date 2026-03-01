@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | EventHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="nav-logo"><i class="fas fa-calendar-star"></i><span>Event<strong>Hub</strong></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="events.html" class="nav-link">Events</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="login.html" class="nav-link">Login</a></li>
+      <li><a href="register.html" class="btn btn-primary btn-sm">Register</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+    <p>Have a question or need help? We'd love to hear from you. Send us a message and we'll respond within 24 hours.</p>
+    <nav class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> Contact</nav>
+  </div>
+</section>
+
+<section class="section section-sm">
+<div class="container">
+<div class="contact-layout" style="display:grid;grid-template-columns:1fr 380px;gap:2.5rem;align-items:start">
+
+  
+  <div>
+    <div class="form-card" id="contactFormWrap">
+      <h2 style="margin-bottom:1.5rem"><i class="fas fa-paper-plane" style="color:var(--primary)"></i> Send Us a Message</h2>
+      <form data-validate id="contactForm" onsubmit="handleContactSubmit(event)">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c_name">Your Name <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="c_name" name="name" class="form-control" placeholder="Alice Johnson" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c_email">Email Address <span class="required">*</span></label>
+            <div class="input-group">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="c_email" name="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c_reason">Reason for Contact <span class="required">*</span></label>
+          <select id="c_reason" name="reason" class="form-control" required>
+            <option value="">Select a reason…</option>
+            <option>Booking Enquiry</option>
+            <option>Event Information</option>
+            <option>Technical Support</option>
+            <option>Refund / Cancellation</option>
+            <option>Partnership / Sponsorship</option>
+            <option>General Enquiry</option>
+            <option>Feedback &amp; Suggestions</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="c_subject">Subject <span class="required">*</span></label>
+          <input type="text" id="c_subject" name="subject" class="form-control" placeholder="Brief description of your enquiry" required>
+        </div>
+
+        <div class="form-group">
+          <label for="c_message">Message <span class="required">*</span></label>
+          <textarea id="c_message" name="message" class="form-control" rows="6" placeholder="Please describe your enquiry in detail…" required data-max="1000"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Rate Your Experience with EventHub</label>
+          <div class="star-rating" id="starRating">
+            <i class="far fa-star" data-value="1"></i>
+            <i class="far fa-star" data-value="2"></i>
+            <i class="far fa-star" data-value="3"></i>
+            <i class="far fa-star" data-value="4"></i>
+            <i class="far fa-star" data-value="5"></i>
+          </div>
+          <input type="hidden" id="ratingInput" name="rating" value="0">
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Response Method</label>
+          <div class="radio-cards" style="grid-template-columns:1fr 1fr 1fr">
+            <label class="radio-card selected"><input type="radio" name="response_method" value="email" checked><div class="radio-card-inner"><i class="fas fa-envelope"></i><span>Email</span></div></label>
+            <label class="radio-card"><input type="radio" name="response_method" value="phone"><div class="radio-card-inner"><i class="fas fa-phone"></i><span>Phone</span></div></label>
+            <label class="radio-card"><input type="radio" name="response_method" value="any"><div class="radio-card-inner"><i class="fas fa-comments"></i><span>Any</span></div></label>
+          </div>
+        </div>
+
+        <div class="form-check" style="margin-bottom:.75rem">
+          <input type="checkbox" id="urgent" name="urgent">
+          <label for="urgent"><span style="color:#ef4444;font-weight:600"><i class="fas fa-exclamation-triangle"></i> Mark as Urgent</span> — Requires immediate attention</label>
+        </div>
+        <div class="form-check" style="margin-bottom:1.5rem">
+          <input type="checkbox" id="copy_me" name="copy_me">
+          <label for="copy_me">Send me a copy of this message</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+
+    
+    <div class="form-card" id="contactSuccess" style="display:none;text-align:center;padding:3rem">
+      <div style="font-size:4rem;color:var(--success);margin-bottom:1rem"><i class="fas fa-check-circle"></i></div>
+      <h2>Message Sent!</h2>
+      <p style="color:var(--text-muted)">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+      <button onclick="document.getElementById('contactSuccess').style.display='none';document.getElementById('contactFormWrap').style.display='block'" class="btn btn-primary" style="margin-top:1.5rem">Send Another Message</button>
+    </div>
+  </div>
+
+  
+  <div>
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <h3><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> Find Us</h3>
+      <ul style="list-style:none;padding:0;line-height:2.2;font-size:.9rem">
+        <li><i class="fas fa-map-marker-alt" style="color:var(--primary);width:20px"></i> 123 Event Street, SriLanka</li>
+        <li><i class="fas fa-phone" style="color:var(--primary);width:20px"></i> +1 (555) 123-4567</li>
+        <li><i class="fas fa-envelope" style="color:var(--primary);width:20px"></i> info@eventhub.com</li>
+        <li><i class="fas fa-clock" style="color:var(--primary);width:20px"></i> Mon–Fri: 9 AM – 6 PM EST</li>
+        <li><i class="fas fa-clock" style="color:var(--primary);width:20px"></i> Sat: 10 AM – 4 PM EST</li>
+      </ul>
+    </div>
+
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <h3><i class="fas fa-question-circle" style="color:var(--primary)"></i> Quick FAQs</h3>
+      <div style="display:grid;gap:.75rem;font-size:.88rem">
+        <details style="border-bottom:1px solid var(--border);padding-bottom:.75rem"><summary style="cursor:pointer;font-weight:600;color:var(--primary)">How do I cancel a booking?</summary><p style="margin:.5rem 0 0;color:var(--text-muted)">Go to My Bookings in your dashboard and click Cancel next to the booking. Refunds are processed within 5-7 business days.</p></details>
+        <details style="border-bottom:1px solid var(--border);padding-bottom:.75rem"><summary style="cursor:pointer;font-weight:600;color:var(--primary)">Can I transfer my ticket?</summary><p style="margin:.5rem 0 0;color:var(--text-muted)">Yes! Contact us with the new attendee's details at least 48 hours before the event and we'll transfer it for you.</p></details>
+        <details><summary style="cursor:pointer;font-weight:600;color:var(--primary)">How do I get my e-ticket?</summary><p style="margin:.5rem 0 0;color:var(--text-muted)">Your e-ticket is emailed immediately after booking confirmation. You can also access it from your dashboard.</p></details>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3><i class="fas fa-share-alt" style="color:var(--primary)"></i> Follow Us</h3>
+      <div class="social-links" style="justify-content:center;gap:.75rem;margin-top:.75rem">
+        <a href="#" style="width:40px;height:40px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" style="width:40px;height:40px;border-radius:50%;background:#1da1f2;color:#fff;display:flex;align-items:center;justify-content:center"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366);color:#fff;display:flex;align-items:center;justify-content:center"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="width:40px;height:40px;border-radius:50%;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer">
+  <div class="footer-body">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a href="index.html" class="footer-logo"><i class="fas fa-calendar-star"></i> Event<strong>Hub</strong></a><p>Your premier destination for discovering and booking amazing events.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="events.html"><i class="fas fa-chevron-right"></i> All Events</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li><li><a href="login.html"><i class="fas fa-chevron-right"></i> Login</a></li></ul></div>
+      <div class="footer-links"><h4>Event Categories</h4><ul><li><a href="events.html"><i class="fas fa-music"></i> Music</a></li><li><a href="events.html"><i class="fas fa-microchip"></i> Technology</a></li><li><a href="events.html"><i class="fas fa-futbol"></i> Sports</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact Info</h4><ul><li><i class="fas fa-map-marker-alt"></i> 123 Event Street, SriLanka</li><li><i class="fas fa-phone"></i> +1 (555) 123-4567</li><li><i class="fas fa-envelope"></i> info@eventhub.com</li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>&copy; 2026 EventHub. All rights reserved.</p></div></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function handleContactSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactFormWrap').style.display = 'none';
+  document.getElementById('contactSuccess').style.display  = 'block';
+  window.scrollTo({top: document.getElementById('contactSuccess').offsetTop - 80, behavior:'smooth'});
+}
+// Radio card selection
+document.querySelectorAll('.radio-card input[type=radio]').forEach(function(r) {
+  r.addEventListener('change', function() {
+    document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+    this.closest('.radio-card').classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>
